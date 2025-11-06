@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 五子棋游戏</h1>
+        </header>
+        
+        <div class="game-info">
+            <div class="player-info">
+                <div class="player current-player" id="blackPlayer">
+                    <div class="piece black-piece"></div>
+                    <span>黑方</span>
+                </div>
+                <div class="vs">VS</div>
+                <div class="player" id="whitePlayer">
+                    <div class="piece white-piece"></div>
+                    <span>白方</span>
+                </div>
+            </div>
+            
+            <div class="status" id="status">黑方先行</div>
+        </div>
+        
+        <div class="game-board">
+            <canvas id="chessboard" width="600" height="600"></canvas>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="restartBtn">重新开始</button>
+            <button class="btn btn-secondary" id="undoBtn">悔棋</button>
+            <button class="btn btn-info" id="rulesBtn">游戏规则</button>
+        </div>
+        
+        <div class="move-history">
+            <h3>落子记录</h3>
+            <div id="historyList"></div>
+        </div>
+    </div>
+    
+    <!-- 规则弹窗 -->
+    <div class="modal" id="rulesModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>五子棋游戏规则</h2>
+            <ul>
+                <li>黑方先行，双方轮流在棋盘交叉点上落子</li>
+                <li>率先在横、竖、斜任一方向形成连续五子者获胜</li>
+                <li>可以使用"悔棋"功能撤销上一步操作</li>
+                <li>点击"重新开始"可以开启新的对局</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
+
+
